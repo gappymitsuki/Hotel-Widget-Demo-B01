@@ -1,0 +1,27 @@
+{
+  "name": "gappy-hotel-widget",
+  "version": "1.0.0",
+  "description": "Embeddable gap-time activities widget for hotel websites / ホテルウェブサイト向けのギャップタイム活動埋め込みウィジェット",
+  "main": "dist/gappy-hotel-widget.js",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [
+    "widget",
+    "embed",
+    "hotel",
+    "activities",
+    "gap-time",
+    "japan",
+    "tourism"
+  ],
+  "author": "Gappy",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "vite": "^5.0.8"
+  }
+}

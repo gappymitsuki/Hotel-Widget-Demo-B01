@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gappy for Hotels - Widget Demo | Hotel Shibuya Example</title>
+  <style>
+    /* Demo page styles (NOT part of the widget) */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f5f5f5;
+    }
+
+    /* Demo hotel website header */
+    .demo-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .demo-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .demo-header p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    /* Demo content container */
+    .demo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (max-width: 768px) {
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Demo hotel info section */
+    .hotel-info {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .hotel-info h2 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #1e3a8a;
+    }
+
+    .hotel-info p {
+      margin-bottom: 15px;
+      color: #555;
+    }
+
+    .hotel-features {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .hotel-features li {
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .hotel-features li:before {
+      content: "✓ ";
+      color: #3b82f6;
+      font-weight: bold;
+      margin-right: 8px;
+    }
+
+    /* Widget container section */
+    .widget-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .widget-section h3 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #1e3a8a;
+    }
+
+    /* Demo notice banner */
+    .demo-notice {
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .demo-notice strong {
+      color: #92400e;
+      display: block;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .demo-notice p {
+      color: #78350f;
+      margin: 0;
+    }
+
+    /* Theme toggle controls */
+    .demo-controls {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .demo-controls h4 {
+      margin-bottom: 12px;
+      color: #495057;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .demo-controls button {
+      margin-right: 10px;
+      padding: 8px 16px;
+      border: 2px solid #dee2e6;
+      background: white;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .demo-controls button:hover {
+      border-color: #3b82f6;
+      color: #3b82f6;
+    }
+
+    .demo-controls button.active {
+      background: #3b82f6;
+      color: white;
+      border-color: #3b82f6;
+    }
+
+    /* Code snippet section */
+    .code-section {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-top: 40px;
+    }
+
+    .code-section h3 {
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+      color: #1e3a8a;
+    }
+
+    pre {
+      background: #1e293b;
+      color: #e2e8f0;
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    .code-comment {
+      color: #94a3b8;
+    }
+
+    /* Footer */
+    .demo-footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #666;
+      font-size: 0.9rem;
+    }
+
+    .demo-footer a {
+      color: #3b82f6;
+      text-decoration: none;
+    }
+
+    .demo-footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Demo Hotel Website Header -->
+  <header class="demo-header">
+    <h1>🏨 Hotel Shibuya Crossing</h1>
+    <p>Your Gateway to Tokyo's Most Vibrant Neighborhood</p>
+  </header>
+
+  <!-- Demo Notice Banner -->
+  <div class="demo-container">
+    <div class="demo-notice">
+      <strong>📍 This is a Demo Integration Page</strong>
+      <p>
+        Below you'll see how the Gappy Hotel Widget appears when embedded
+        on a hotel website. The widget shows nearby gap-time activities.
+      </p>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="demo-grid">
+      <!-- Left: Hotel Information -->
+      <div class="hotel-info">
+        <h2>Welcome to Hotel Shibuya Crossing</h2>
+        <p>
+          Experience the heart of Tokyo from our modern hotel, located just
+          steps away from the famous Shibuya Crossing. Whether you have an
+          hour between check-in and dinner, or a morning before your flight,
+          discover amazing gap-time activities nearby.
+        </p>
+        <p>
+          <strong>Location:</strong> 1-2-3 Dogenzaka, Shibuya-ku, Tokyo
+        </p>
+        <ul class="hotel-features">
+          <li>5 minutes walk to Shibuya Station</li>
+          <li>Modern rooms with city views</li>
+          <li>24-hour concierge service</li>
+          <li>Rooftop bar and restaurant</li>
+          <li>Free WiFi throughout hotel</li>
+        </ul>
+      </div>
+
+      <!-- Right: Widget Container -->
+      <div class="widget-section">
+        <h3>🎯 Things to Do Nearby</h3>
+
+        <!-- Demo Controls -->
+        <div class="demo-controls">
+          <h4>Widget Theme (Demo Control)</h4>
+          <button class="active" onclick="changeTheme('light')">Light Theme</button>
+          <button onclick="changeTheme('dark')">Dark Theme</button>
+        </div>
+
+        <!--
+          This is the actual widget container
+          Hotels would only need this div and the script tags below
+        -->
+        <div id="gappy-widget"></div>
+      </div>
+    </div>
+
+    <!-- Integration Code Example -->
+    <div class="code-section">
+      <h3>💻 Integration Code for Hotels</h3>
+      <p style="margin-bottom: 20px; color: #555;">
+        To embed this widget on your hotel website, simply add the following
+        code to your HTML:
+      </p>
+
+      <pre><code><span class="code-comment">&lt;!-- Step 1: Add a container div where you want the widget --&gt;</span>
+&lt;div id="gappy-widget"&gt;&lt;/div&gt;
+
+<span class="code-comment">&lt;!-- Step 2: Load the widget script --&gt;</span>
+&lt;script src="https://cdn.gappy.example/gappy-hotel-widget.js"&gt;&lt;/script&gt;
+
+<span class="code-comment">&lt;!-- Step 3: Initialize the widget with your hotel's coordinates --&gt;</span>
+&lt;script&gt;
+  document.addEventListener('DOMContentLoaded', function() {
+    GappyHotelWidget.mount('#gappy-widget', {
+      hotelId: 'shibuya-hotel-demo',    <span class="code-comment">// Your hotel ID</span>
+      lat: 35.6591,                     <span class="code-comment">// Hotel latitude</span>
+      lng: 139.7004,                    <span class="code-comment">// Hotel longitude</span>
+      startTime: 'now',                 <span class="code-comment">// Or ISO8601 timestamp</span>
+      gapMinutes: 60,                   <span class="code-comment">// Available time window</span>
+      theme: 'light',                   <span class="code-comment">// 'light' or 'dark'</span>
+      maxActivities: 6,                 <span class="code-comment">// Number of activities to show</span>
+      lang: 'en'                        <span class="code-comment">// 'en' or 'ja'</span>
+    });
+  });
+&lt;/script&gt;</code></pre>
+    </div>
+  </div>
+
+  <!-- Demo Footer -->
+  <footer class="demo-footer">
+    <p>
+      <strong>Gappy for Hotels</strong> - Demo Widget Integration<br>
+      This demo uses mock data. In production, activities would come from Gappy's real-time API.<br>
+      <a href="https://github.com/gappy">Learn more about Gappy</a>
+    </p>
+  </footer>
+
+  <!-- ========================================
+       ACTUAL WIDGET INTEGRATION STARTS HERE
+       ======================================== -->
+
+  <!--
+    In development mode (npm run dev):
+    Vite will inject the module script automatically
+
+    In production (after npm run build):
+    Use the built bundle from dist/
+  -->
+  <script type="module" src="/src/index.ts"></script>
+
+  <script>
+    // Wait for widget to be available
+    // Note: In production with the built bundle, this would be immediate
+    // In dev mode with Vite, there might be a slight delay
+    function initWidget() {
+      if (typeof GappyHotelWidget !== 'undefined') {
+        GappyHotelWidget.mount('#gappy-widget', {
+          hotelId: 'shibuya-hotel-demo',
+          lat: 35.6591,          // Shibuya coordinates
+          lng: 139.7004,
+          startTime: 'now',
+          gapMinutes: 60,
+          theme: 'light',
+          maxActivities: 6,
+          lang: 'en'
+        });
+      } else {
+        // Retry if widget not loaded yet
+        setTimeout(initWidget, 100);
+      }
+    }
+
+    // Initialize on DOM ready
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initWidget);
+    } else {
+      initWidget();
+    }
+
+    // Demo control function to change theme
+    let currentTheme = 'light';
+    function changeTheme(theme) {
+      currentTheme = theme;
+
+      // Update button states
+      const buttons = document.querySelectorAll('.demo-controls button');
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.textContent.toLowerCase().includes(theme)) {
+          btn.classList.add('active');
+        }
+      });
+
+      // Re-mount widget with new theme
+      GappyHotelWidget.mount('#gappy-widget', {
+        hotelId: 'shibuya-hotel-demo',
+        lat: 35.6591,
+        lng: 139.7004,
+        startTime: 'now',
+        gapMinutes: 60,
+        theme: theme,
+        maxActivities: 6,
+        lang: 'en'
+      });
+    }
+  </script>
+</body>
+</html>
